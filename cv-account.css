@@ -1,0 +1,54 @@
+/* واجهة الحساب — تستعمل متغيرات تصميم الموقع نفسها */
+/* أيقونة الحساب: أعلى يمين الصفحة دائماً (موضع فعلي right) وتبقى فوق المحتوى */
+.acct-fab{position:fixed;z-index:70;top:calc((var(--topH,58px) - 40px)/2);right:max(14px,env(safe-area-inset-right));width:40px;height:40px;padding:0;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;
+  border:1px solid var(--line2,#44587f);background:var(--panel2,#0f1724);color:#dfe7ff;font:inherit;transition:border-color .2s,box-shadow .2s,transform .2s}
+.acct-fab:hover,.acct-fab:focus-visible{border-color:var(--amber,#ffb21e);box-shadow:0 0 0 3px rgba(255,178,30,.18);outline:none}
+.acct-fab.in{border-color:var(--amber,#ffb21e);background:linear-gradient(135deg,#ffb21e,#ff8a1f);color:#1a1100}
+.acct-fab .av{font-weight:800;font-size:16px;line-height:1}
+.acct-fab .dot{position:absolute;bottom:-1px;inset-inline-end:-1px;width:11px;height:11px;border-radius:50%;background:var(--ok,#3df0a0);border:2px solid #0a1019}
+.acct-fab .dot.off{background:var(--warn,#ffd24d)}
+body.cv-acct .top{padding-right:68px}
+body.cv-acct .landing__top{padding-right:68px;box-sizing:border-box}
+.acct-menu{position:fixed;z-index:71;top:calc((var(--topH,58px) - 40px)/2 + 48px);right:max(14px,env(safe-area-inset-right));width:min(270px,calc(100vw - 28px));padding:8px;border-radius:12px;border:1px solid var(--line2,#44587f);
+  background:linear-gradient(180deg,#0f1724,#0a1019);box-shadow:0 18px 50px rgba(0,0,0,.55);color:#e7eefc;display:flex;flex-direction:column;gap:4px;font-family:inherit}
+.acct-menu .mh{margin:4px 6px 8px;font-size:13px;line-height:1.7;color:#9fb0cf}
+.acct-menu .mh2{display:flex;flex-direction:column;gap:2px;padding:6px 8px 10px;border-bottom:1px solid rgba(68,88,127,.45);margin-bottom:4px}
+.acct-menu .mh2 b{font-size:15px;color:#fff}.acct-menu .mh2 span{font-size:12px;color:#9fb0cf;word-break:break-all}
+.acct-menu .mi{display:block;width:100%;text-align:start;padding:10px 12px;border-radius:8px;border:1px solid transparent;background:transparent;color:#e7eefc;font:inherit;font-weight:700;font-size:14px;cursor:pointer}
+.acct-menu .mi:hover,.acct-menu .mi:focus-visible{background:rgba(255,178,30,.12);border-color:var(--amber,#ffb21e);outline:none}
+.acct-menu .mi.alt{border-color:var(--line2,#44587f)}
+.acct-menu .mi.out{color:#ffb3b3;margin-top:4px;border-top:1px solid rgba(68,88,127,.45);border-radius:0 0 8px 8px}
+.acct-back{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(2,4,10,.72);backdrop-filter:blur(4px)}
+.acct{width:min(420px,100%);max-height:92vh;overflow:auto;background:linear-gradient(180deg,#0f1724,#0a1019);border:1px solid var(--line2,#44587f);border-radius:14px;padding:22px 22px 18px;box-shadow:0 20px 70px rgba(0,0,0,.6);color:#e7eefc;font-family:inherit}
+.acct h2{margin:0 0 4px;font-size:20px}
+.acct .sub{margin:0 0 14px;color:#9fb0cf;font-size:13.5px;line-height:1.7}
+.acct-tabs{display:flex;gap:6px;margin-bottom:14px}
+.acct-tabs button{flex:1;padding:8px;border-radius:8px;border:1px solid var(--line,#2b3a57);background:transparent;color:#9fb0cf;font:inherit;font-weight:700;cursor:pointer}
+.acct-tabs button.on{background:rgba(255,178,30,.12);border-color:var(--amber,#ffb21e);color:#fff}
+.acct label{display:block;margin:10px 0 4px;font-size:13px;color:#9fb0cf}
+.acct input{width:100%;box-sizing:border-box;padding:10px 12px;border-radius:8px;border:1px solid var(--line2,#44587f);background:#060a12;color:#fff;font:inherit;font-size:15px}
+.acct input:focus{outline:2px solid var(--cyan,#34d3ff);outline-offset:1px}
+.acct .go{width:100%;margin-top:16px;padding:11px;border:0;border-radius:9px;background:linear-gradient(135deg,#ffb21e,#ff8a1f);color:#1a1100;font:inherit;font-weight:800;font-size:15px;cursor:pointer}
+.acct .go:disabled{opacity:.55;cursor:wait}
+.acct .ghost{background:transparent;border:1px solid var(--line2,#44587f);color:#e7eefc;margin-top:10px}
+.acct .msg{margin:12px 0 0;padding:9px 11px;border-radius:8px;font-size:13.5px;line-height:1.7}
+.acct .msg.err{background:rgba(255,107,107,.12);border:1px solid rgba(255,107,107,.45);color:#ffb3b3}
+.acct .msg.ok{background:rgba(61,240,160,.1);border:1px solid rgba(61,240,160,.4);color:#9ef5cf}
+.acct .lnk{background:none;border:0;color:var(--cyan,#34d3ff);font:inherit;font-size:13px;cursor:pointer;padding:6px 0;text-decoration:underline}
+.acct .x{float:inline-end;background:none;border:0;color:#9fb0cf;font-size:22px;line-height:1;cursor:pointer}
+.acct .row{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid rgba(68,88,127,.35);font-size:14px}
+.acct .row b{color:#fff;word-break:break-all}
+@media(max-width:640px){.acct-fab{width:36px;height:36px;top:calc((var(--topH,58px) - 36px)/2)}body.cv-acct .top{padding-right:58px}.acct-menu{top:calc((var(--topH,58px) - 36px)/2 + 44px)}}
+
+/* داخل شريط أدوات تجربة الاستكشاف: يأخذ شكل أزرار الموقع نفسها ولا يتراكب على شيء */
+.acct-in-bar{position:relative}
+.acct-in-bar.in{border-color:var(--amber,#ffb21e)}
+.acct-in-bar .av{font-weight:800;font-size:15px;line-height:1;color:var(--amber,#ffb21e)}
+.acct-in-bar .dot{position:absolute;bottom:1px;inset-inline-end:1px;width:9px;height:9px;border-radius:50%;background:var(--ok,#3df0a0);border:2px solid #0a1019}
+.acct-in-bar svg{display:block;margin:auto}
+/* قاعة المحطة: شريط أزرارها (hub.css) يلتف قبل بلوغ زاوية الأيقونة العليا اليمنى، فلا يتراكب معها على الشاشات الضيقة */
+body.cv-acct .hub-top{max-width:calc(100% - 86px)}
+/* رأس القائمة: صورة + اسم */
+.acct-menu .mh2{flex-direction:row;align-items:center;gap:10px}
+.acct-menu .mh2 .mt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.acct-fab .av{display:inline-flex}

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <script src="transitions.js"></script>
+  <script src="cv-lang.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>لوحة الترتيب — CodeVerse</title>
+  <meta name="description" content="لوحة ترتيب مستكشفي CodeVerse حسب النقاط الموثّقة من الخادم.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Orbitron:wght@700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="encyclopedia.css">
+  <link rel="stylesheet" href="leaderboard.css">
+  <link rel="stylesheet" href="cv-account.css">
+</head>
+<body class="enc lb">
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <header class="top">
+    <a class="brand" href="index.html">CODEVERSE<span>LEADERBOARD</span></a>
+    <span class="sp"></span>
+    <a class="chip" id="nav-ch" href="challenges.html">التحديات</a>
+    <a class="chip" id="nav-enc" href="encyclopedia.html">الموسوعة</a>
+    <a class="chip" id="nav-home" href="index.html">الرئيسية</a>
+  </header>
+  <main class="lb-wrap">
+    <section class="lb-head">
+      <h1 id="lb-title">لوحة الترتيب</h1>
+      <p id="lb-sub" class="lb-sub"></p>
+      <button type="button" id="lb-refresh" class="lb-btn"></button>
+    </section>
+    <section id="lb-me" class="lb-me" hidden aria-live="polite"></section>
+    <div id="lb-state" class="lb-state" role="status" aria-live="polite" hidden></div>
+    <section id="lb-podium" class="lb-podium" hidden aria-label="top 3"></section>
+    <ol id="lb-list" class="lb-list"></ol>
+    <p id="lb-foot" class="lb-foot"></p>
+  </main>
+  <script src="cv-config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" integrity="sha384-0w2KAL2YHP6wKOkUDzkCDGgVvfmHnj02DHeQ6XcHOgTfFsGyonKOpShMH1x6nk9o" crossorigin="anonymous"></script>
+  <script src="cv-account.js"></script>
+  <script src="cv-music-core.js"></script>
+  <script src="cv-music.js"></script>
+  <noscript><p style="padding:20px">تحتاج لوحة الترتيب إلى تفعيل JavaScript.</p></noscript>
+  <script src="leaderboard.js"></script>
+</body>
+</html>

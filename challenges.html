@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <script src="transitions.js"></script>
+  <script src="cv-lang.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SPACE CHALLENGES — تحديات الفضاء</title>
+  <meta name="description" content="تحديات فضائية تعليمية في CodeVerse: اختبارات، ترتيب، أقمار، مقاييس، استكشاف ومهمات، من بيانات الموسوعة الموثّقة.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Orbitron:wght@700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="encyclopedia.css">
+  <link rel="stylesheet" href="challenges.css">
+  <link rel="stylesheet" href="cv-account.css">
+</head>
+<body class="enc ch">
+  <canvas id="stars" aria-hidden="true"></canvas>
+
+  <header class="top">
+    <a class="brand" href="index.html">CODEVERSE<span>CHALLENGES</span></a>
+    <span class="sp"></span>
+    <a class="chip" id="nav-enc" href="encyclopedia.html">الموسوعة</a>
+    <a class="chip" id="nav-lb" href="leaderboard.html">الترتيب</a>
+    <a class="chip" id="nav-home" href="index.html">الرئيسية</a>
+  </header>
+
+  <!-- قائمة التحديات -->
+  <main id="view-list" class="view">
+    <section class="hub-hero" id="hub-hero">
+      <div class="hub-scene" id="hub-scene" aria-hidden="true"></div>
+      <div class="hub-hero-txt">
+        <p class="hub-kicker" id="hub-kicker"></p>
+        <h1 class="ch-title">SPACE CHALLENGES</h1>
+        <p id="ch-sub" class="hub-sub"></p>
+        <div class="hub-cta">
+          <button type="button" class="hub-btn primary" id="hub-go"></button>
+          <button type="button" class="hub-btn" id="hub-next" hidden></button>
+        </div>
+      </div>
+    </section>
+    <section class="hub-panel" aria-label="progress">
+      <div class="ch-stats" id="ch-stats" aria-live="polite"></div>
+      <div class="ch-level" id="ch-level"></div>
+    </section>
+    <h2 class="hub-h" id="hub-cats-h"></h2>
+    <div class="hub-cats" id="ch-cats" role="group"></div>
+    <div class="hub-tools" id="ch-lvls" role="group"></div>
+    <p id="ch-count" class="count"></p>
+    <section id="ch-ach" class="ch-ach" hidden></section>
+    <div id="ch-grid"></div>
+    <p id="ch-foot" class="footer"></p>
+  </main>
+
+  <!-- واجهة التحدّي -->
+  <main id="view-run" class="view ch-run" hidden></main>
+
+  <div id="ch-toast" class="ch-toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="cv-config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script src="cv-account.js"></script>
+  <script src="cv-music-core.js"></script>
+  <script src="cv-music.js"></script>
+  <noscript><p style="padding:20px">تحتاج التحديات إلى تفعيل JavaScript.</p></noscript>
+  <script src="encyclopedia-data.js"></script>
+  <script src="challenges-data.js"></script>
+  <script src="cv-tex.js"></script>
+  <script src="challenges.js"></script>
+</body>
+</html>

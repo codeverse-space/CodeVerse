@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <script src="transitions.js"></script>
+  <script src="cv-lang.js"></script>
+  <script src="cv-sri.js"></script>
+  <script src="cv-tex.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CODEVERSE ENCYCLOPEDIA — الموسوعة</title>
+  <meta name="description" content="موسوعة فضائية موثّقة المصادر ضمن CodeVerse: كل مدخل يعرض مراجعه وتاريخ التحقق منه.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Orbitron:wght@700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="encyclopedia.css">
+  <link rel="stylesheet" href="cv-account.css">
+</head>
+<body class="enc" data-view="objects">
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <canvas id="stage" aria-hidden="true"></canvas>
+
+  <header class="top">
+    <a class="brand" href="index.html">CODEVERSE<span>ENCYCLOPEDIA</span></a>
+    <nav class="tabs" aria-label="أقسام الموسوعة">
+      <a id="tab-objects" class="tab is-on" href="#/">الأجرام والكواكب</a>
+      <a id="tab-missions" class="tab" href="#/missions">الرحلات الفضائية</a>
+      <a id="tab-probes" class="tab" href="#/probes">المركبات والأجهزة الفضائية</a>
+    </nav>
+    <span class="sp"></span>
+    <a class="chip" id="nav-lb" href="leaderboard.html">الترتيب</a>
+    <a class="chip" id="nav-home" href="index.html">الرئيسية</a>
+  </header>
+
+  <!-- قسم الأجرام: حزام أفقي -->
+  <main id="view-objects" class="view">
+    <section class="hero">
+      <h1 id="heroO"></h1>
+      <p id="introO" class="intro"></p>
+    </section>
+    <div class="tools" id="toolsO"></div>
+    <p class="count" id="objCount"></p>
+    <div id="beltZone" class="belt-zone" role="region" aria-label="Bodies">
+      <div id="beltLabels" class="belt-labels"></div>
+      <p id="beltEmpty" class="empty belt-empty" hidden></p>
+      <button id="belt-prev" class="arrow arrow-prev" type="button">&#8249;</button>
+      <button id="belt-next" class="arrow arrow-next" type="button">&#8250;</button>
+    </div>
+    <p id="beltHint" class="hint"></p>
+    <div id="gridFallback" class="grid fallback-only"></div>
+    <p id="footO" class="footer"></p>
+  </main>
+
+  <!-- قسم الرحلات الفضائية -->
+  <main id="view-missions" class="view" hidden>
+    <section class="hero">
+      <h1 id="heroM"></h1>
+      <p id="introM" class="intro"></p>
+    </section>
+    <div class="tools" id="toolsM"></div>
+    <p class="count" id="missCount"></p>
+    <div id="missionGrid" class="grid"></div>
+    <p id="footM" class="footer"></p>
+  </main>
+
+  <!-- عرض الجرم: المجسّم في نصف الشاشة، والمعلومات في لوحة -->
+  <div id="focusZone" class="focus-zone" hidden></div>
+  <p id="dragHint" class="drag-hint" hidden></p>
+  <button id="spinBtn" class="spin-btn" type="button" hidden aria-pressed="false">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 4v4.5h-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span></span>
+  </button>
+  <div id="spinHud" class="spin-hud" hidden></div>
+  <button id="backBtn" class="back" type="button" hidden aria-label="Back"><i aria-hidden="true">&#8594;</i><span></span></button>
+  <aside id="panel" class="panel" hidden></aside>
+
+  <script src="cv-config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script src="cv-account.js"></script>
+  <script src="cv-music-core.js"></script>
+  <script src="cv-music.js"></script>
+  <noscript><p style="padding:20px">تحتاج الموسوعة إلى تفعيل JavaScript.</p></noscript>
+  <script>
+    /* تحميل Three.js (r128) بنفس مصادر الموقع، ثم ملفات الموسوعة بالترتيب. إن فشل Three.js تعمل الموسوعة ببطاقات عادية. */
+    (function () {
+      var urls = ['https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js', 'https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js', 'libs/three.min.js'];
+      function add(src, done) { var s = document.createElement('script'); s.src = src; if (/^https:/.test(src) && window.CV_SRI && window.CV_SRI[src]) { s.integrity = window.CV_SRI[src]; s.crossOrigin = 'anonymous'; } s.onload = function () { done(true); }; s.onerror = function () { done(false); }; document.head.appendChild(s); }
+      function app() { add('data.js', function () { add('encyclopedia-data.js', function () { add('encyclopedia-data-extra.js', function () { add('encyclopedia-3d.js', function () { add('encyclopedia.js', function () {}); }); }); }); }); }
+      (function next(i) { if (i >= urls.length) { app(); return; } add(urls[i], function (ok) { if (ok) app(); else next(i + 1); }); })(0);
+    })();
+  </script>
+</body>
+</html>
